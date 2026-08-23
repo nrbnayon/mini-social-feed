@@ -1,0 +1,33 @@
+import cors from "cors";
+import express from "express";
+import { env } from "./config/env.js";
+import { authRoutes } from "./routes/auth.routes.js";
+import { postRoutes } from "./routes/post.routes.js";
+import { notificationRoutes } from "./routes/notification.routes.js";
+import { userRoutes } from "./routes/user.routes.js";
+import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
+import { requestLogger } from "./middlewares/logger.middleware.js";
+
+export const app = express();
+app.use(requestLogger);
+app.use(cors({ origin: env.clientOrigin === "*" ? true : env.clientOrigin }));
+app.use(express.json({ limit: "1mb" }));
+app.get("/", (_request, response) =>
+  response.json({
+    success: true,
+    message: "MiniSocial API is live and healthy 🚀",
+    version: "1.0.0",
+    docs: "/api",
+  })
+);
+app.head("/", (_request, response) => response.status(200).end());
+app.get("/health", (_request, response) =>
+  response.json({ success: true, data: { status: "ok" } })
+);
+app.use("/api/auth", authRoutes);
+app.use("/api/posts", postRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/users", userRoutes);
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);

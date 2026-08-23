@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+coverage
+.expo
+
+*firebase-admin*.json
+*firebase-adminsdk*.json
+serviceAccountKey.json

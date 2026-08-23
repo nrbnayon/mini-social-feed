@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode */
+    --background: 248 250 252;      /* #F8FAFC */
+    --bg2: 241 245 249;             /* #F1F5F9 */
+    --surface: 255 255 255;         /* #FFFFFF */
+    --surface2: 241 245 249;        /* #F1F5F9 */
+    --surface3: 226 232 240;        /* #E2E8F0 */
+    --border-color: 226 232 240;    /* #E2E8F0 */
+    --border-strong: 203 213 225;   /* #CBD5E1 */
+    --foreground: 15 23 42;         /* #0F172A */
+    --text: 15 23 42;               /* #0F172A */
+    --text2: 100 116 139;           /* #64748B */
+    --text3: 148 163 184;           /* #94A3B8 */
+
+    --brand: 99 102 241;            /* #6366F1 */
+    --brand2: 129 140 248;          /* #818CF8 */
+    --primary: 99 102 241;          /* #6366F1 */
+    --pink: 236 72 153;             /* #EC4899 */
+    --green: 16 185 129;            /* #10B981 */
+    --yellow: 245 158 11;           /* #F59E0B */
+
+    --input-bg: 241 245 249;
+    --input-border: 226 232 240;
+  }
+
+  .dark:root,
+  .dark {
+    /* Dark Mode */
+    --background: 9 10 18;          /* #090A12 */
+    --bg2: 15 17 26;                /* #0F111A */
+    --surface: 20 23 34;            /* #141722 */
+    --surface2: 27 32 49;           /* #1B2031 */
+    --surface3: 37 43 64;           /* #252B40 */
+    --border-color: 37 43 64;       /* #252B40 */
+    --border-strong: 51 60 88;      /* #333C58 */
+    --foreground: 240 242 250;      /* #F0F2FA */
+    --text: 240 242 250;            /* #F0F2FA */
+    --text2: 148 153 179;           /* #9499B3 */
+    --text3: 86 90 117;             /* #565A75 */
+
+    --brand: 99 102 241;            /* #6366F1 */
+    --brand2: 129 140 248;          /* #818CF8 */
+    --primary: 99 102 241;          /* #6366F1 */
+    --pink: 236 72 153;             /* #EC4899 */
+    --green: 16 185 129;            /* #10B981 */
+    --yellow: 245 158 11;           /* #F59E0B */
+
+    --input-bg: 27 32 49;
+    --input-border: 37 43 64;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "cli": {
+    "version": ">= 12.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "node": "22.12.0"
+    },
+    "preview": {
+      "distribution": "internal",
+      "node": "22.12.0",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mini-social-feed-dmlb.onrender.com/api"
+      }
+    },
+    "production-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "node": "22.12.0",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mini-social-feed-dmlb.onrender.com/api"
+      }
+    },
+    "production": {
+      "node": "22.12.0",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mini-social-feed-dmlb.onrender.com/api"
+      }
+    }
+  }
+}
